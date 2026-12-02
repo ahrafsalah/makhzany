@@ -3,7 +3,7 @@ import { reactive, watch } from 'vue'
 import { validateForm } from '@/utils/validateProdctForm.js'
 import { useCategoryQuery } from '@/composables/useCategory.js'
 import { useRouter } from 'vue-router';
-import {  toLocalInput } from '@/utils/helper';
+import { toLocalInput } from '@/utils/helper';
 import { generalSettingsStore } from '@/stores/store';
 import { storeToRefs } from 'pinia';
 import { useSuppliersQuery } from '@/composables/useSuplier';
@@ -30,14 +30,14 @@ const props = defineProps({
         default: false
     }
 })
-const {data: suppliers} =  useSuppliersQuery()
+const { data: suppliers } = useSuppliersQuery()
 
 const emit = defineEmits(['submit'])
 
 const router = useRouter()
 
 const settingStore = generalSettingsStore()
-  const {
+const {
 
     defaultMinStock
 } = storeToRefs(settingStore)
